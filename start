@@ -1,0 +1,30 @@
+import java.io.IOException;
+import java.util.Scanner;
+import java.util.Locale;
+
+public class Main {
+    public static void main(String[] args) throws IOException {
+        // Garante o uso do ponto (.) como separador decimal
+        Locale.setDefault(Locale.US);
+        Scanner input = new Scanner(System.in);
+
+        double a, b, c, delta, r1, r2;
+		a = input.nextDouble();
+		b = input.nextDouble();
+		c = input.nextDouble();
+		delta = (b*b) - (4*a*c);
+		if((2*a==0) || (delta<0)){
+			System.out.print("Impossivel calcular\n");
+        }else{
+			r1 = ((-1 * b) + Math.sqrt(delta))/(2*a);
+			r2 = ((-1 * b) - Math.sqrt(delta))/(2*a);
+			System.out.print("R1 = ");
+			System.out.printf("%.5f", r1);
+			System.out.print("\nR2 = ");
+			System.out.printf("%.5f", r2);
+			System.out.print("\n");
+		}
+
+        input.close();
+    }
+}
